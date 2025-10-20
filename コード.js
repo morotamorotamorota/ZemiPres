@@ -16,18 +16,28 @@ function getNowUrl() {
 
 // Googleアカウントでログインしているユーザーのメールアドレスを取得
 function getUserEmail() {
-  return "e1q23000@example.com";
+  const UserEmail = Session.getActiveUser().getEmail();
+  return UserEmail;
 }
 
 // Googleアカウントでログインしているユーザーの名前を取得
 function getUserName() {
-  return "北海道 太郎";
+  const UserName = Session.getActiveUser().getUserName();
+  return UserName;
 }
 
 // メールを配信する
 function sendEmail(to, subject, body) {
-  // MailApp.sendEmail(送信先, 件名, 本文);
+  /*const mailOptions = {
+    from: 'your-email@gmail.com',
+    to: to,
+    subject: subject,
+    text: body
+  };*/
+  MailApp.sendEmail(to, subject, body);
+    // MailApp.sendEmail(送信先, 件名, 本文);
 }
+
 
 // 全体にメールを送信する
 function sendEmailToAllUsers(subject, body) {
@@ -88,19 +98,29 @@ function getPasscode() {
 function authenticatePasscode(passcode) {
   // 正しいパスコードと比較して認証する
   let correctPasscode = getPasscode();
+  if (passcode !== correctPasscode) {
+    return false;
+  }
   return true;
 }
 
 // 更新時刻取得
 function getLastUpdatedTime() {
   // 更新時刻をseetから取得して返す
-  return "2024-01-01 12:00:00";
+  return "2024-01-02 14:00:00";
 }
 
 // 現在の時刻を取得
 function getCurrentTime() {
   // 現在の時刻を返す
-  return "2024-01-02 14:30:00";
+    const now= new Date();
+  const year = now.getFullYear();
+  const month=String(now.getDate()).padStart(2,'0');
+  const day=String(now.getDate()).padStart(2,'0');
+  const hours=String(now.getHours()).padStart(2,'0');
+  const minutes=String(now.getMinutes()).padStart(2,'0');
+  const seconds=String(now.getSeconds()).padStart(2,'0');
+  return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
 // 更新時刻記録
